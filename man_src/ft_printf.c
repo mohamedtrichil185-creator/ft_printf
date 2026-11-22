@@ -3,7 +3,8 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>          +#+  +:+      
+	+#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:35:24 by mtraichl          #+#    #+#             */
 /*   Updated: 2026/11/19 08:15:01 by mtraichl         ###   ########.fr       */
@@ -14,12 +15,12 @@
 
 void	put_len(int *count, const char *s, size_t size)
 {
-	int	ret;
+	size_t	ret;
 
 	if (*count < 0)
 		return ;
 	ret = write(1, s, size);
-	if (ret < 0)
+	if (ret != size)
 		*count = -1;
 	else
 		*count += ret;

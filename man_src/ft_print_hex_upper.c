@@ -22,7 +22,7 @@ int	print_hex_upper(unsigned int n)
 	count = 0;
 	if (n > 15)
 	{
-		count += print_hex_upper(n / 16);
+		count = print_hex_upper(n / 16);
 		if (count < 0)
 			return (-1);
 	}

@@ -14,14 +14,15 @@
 
 void	put_len(int *count, const char *s, size_t size)
 {
-	int	ret;
+	size_t	ret;
 
 	if (*count < 0)
 		return ;
 	ret = write(1, s, size);
-	if (ret < 0)
+	if (ret != size)
 		*count = -1;
-	*count += ret;
+	else
+		*count += ret;
 }
 
 void	put_nbr_len(int *count, long long n)

@@ -12,6 +12,25 @@
 
 #include "ft_printf_bonus.h"
 
+int	null_pad(t_flags *p, t_man *m, int *count)
+{
+	size_t	er;
+
+	er = 0;
+	er = ft_pad(' ', m->pad);
+	if (er != m->pad)
+		return (-1);
+	*count += er;
+	if (p->width && p->doth_number)
+	{
+		er = ft_pad(' ', m->zeros);
+		if (er != m->zeros)
+			return (-1);
+		*count += er;
+	}
+	return (0);
+}
+
 int	print_x1(unsigned long n)
 {
 	int	count;

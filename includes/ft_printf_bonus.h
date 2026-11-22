@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:51:48 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/11/19 07:57:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/11/21 11:21:25 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,8 @@ typedef struct s_man
 	size_t	left;
 }			t_man;
 
+int			null_pad(t_flags *p, t_man *m, int *count);
+void		get_pad(t_man **m, t_flags *p);
 void		handl_dot(const char **format, t_flags *p, char num1[7]);
 int			get_len_of_number_hex(unsigned long n);
 void		put_nbr_len_u(int *count, unsigned int n);

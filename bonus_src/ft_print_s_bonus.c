@@ -15,34 +15,39 @@
 
 static void	hanld_null(t_flags *p, t_man *m, int *count)
 {
+	size_t	er;
+
 	m->src_len = 6;
 	if (p->dot && p->doth_number < 6)
 		m->src_len = 0;
-	set_man(p, &m);
-	if (!m->left)
+	get_pad(&m, p);
+	if (p->mines)
+		m->left = 1;
+	if (!m->left && null_pad(p, m, count) < 0)
 	{
-		*count += ft_pad(' ', m->pad);
-		if (p->width && p->doth_number)
-			*count += ft_pad(' ', m->zeros);
+		*count = -1;
+		return ;
 	}
-	*count += write(1, "(null)", m->src_len);
-	if (m->left)
+	er = write(1, "(null)", m->src_len);
+	if (er != m->src_len)
 	{
-		*count += ft_pad(' ', m->pad);
-		if (p->width && p->doth_number)
-			*count += ft_pad(' ', m->zeros);
+		*count = -1;
+		return ;
 	}
+	*count += er;
+	if (m->left && null_pad(p, m, count) < 0)
+		*count = -1;
 }
 
 static int	handl_left(const char *s, t_man *m)
 {
-	int	er;
-	int	count;
+	size_t	er;
+	int		count;
 
 	count = 0;
 	er = 0;
 	er = write(1, s, m->src_len);
-	if (er < 0)
+	if (er != m->src_len)
 		return (-1);
 	count += er;
 	er = ft_pad(' ', m->pad);
@@ -52,11 +57,11 @@ static int	handl_left(const char *s, t_man *m)
 	return (count);
 }
 
-static void	handl_case_per_sep_of_length(int er, int *count, t_man *m,
+static void	handl_case_per_sep_of_length(size_t er, int *count, t_man *m,
 		const char *s)
 {
 	er = write(1, s, m->src_len);
-	if (er < 0)
+	if (er != m->src_len)
 	{
 		*count = -1;
 		return ;
@@ -66,7 +71,7 @@ static void	handl_case_per_sep_of_length(int er, int *count, t_man *m,
 
 static int	handl_right(t_man *m, const char *s, int count, t_flags *p)
 {
-	int	er;
+	size_t	er;
 
 	er = ft_pad(' ', m->pad);
 	if (er < 0)
@@ -84,7 +89,7 @@ static int	handl_right(t_man *m, const char *s, int count, t_flags *p)
 	else
 	{
 		er = write(1, s, m->src_len);
-		if (er < 0)
+		if (er != m->src_len)
 			return (-1);
 		count += er;
 	}
@@ -104,7 +109,9 @@ int	print_s(t_flags *p, const char *s, t_man *m)
 		return (count);
 	}
 	get_src_len(m, s, p);
-	set_man(p, &m);
+	get_pad(&m, p);
+	if (p->mines)
+		m->left = 1;
 	if (m->left)
 		count = handl_left(s, m);
 	else

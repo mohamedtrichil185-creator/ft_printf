@@ -56,7 +56,7 @@ void	get_pad(t_man **m, t_flags *p)
 {
 	size_t	total;
 
-	total = (*m)->perfix_len + (*m)->zeros + (*m)->src_len;
+	total = (*m)->perfix_len + (*m)->src_len;
 	if (p->width > total)
 		(*m)->pad = p->width - total;
 	else

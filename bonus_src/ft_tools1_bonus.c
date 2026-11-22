@@ -48,11 +48,18 @@ int	get_len_of_number(int n)
 
 int	ft_pad(int c, int size)
 {
-	int	count;
+	int		count;
+	size_t	er;
 
+	er = 0;
 	count = 0;
 	while (size--)
-		count += write(1, &c, 1);
+	{
+		er = write(1, &c, 1);
+		if (er < 0)
+			return (-1);
+		count += er;
+	}
 	return (count);
 }
 

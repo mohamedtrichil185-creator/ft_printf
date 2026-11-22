@@ -35,7 +35,7 @@ int	ft_printf(const char *format, ...)
 				break ;
 		}
 		else
-			count += write(1, format, 1);
+			put_len(&count, format, 1);
 		format++;
 	}
 	va_end(ap);

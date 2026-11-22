@@ -21,7 +21,7 @@ int	print_hex_lower(unsigned int n)
 	count = 0;
 	if (n > 15)
 	{
-		count += print_hex_lower(n / 16);
+		count = print_hex_lower(n / 16);
 		if (count < 0)
 			return (-1);
 	}
