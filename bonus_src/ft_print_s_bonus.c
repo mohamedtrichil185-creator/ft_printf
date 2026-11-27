@@ -15,7 +15,7 @@
 
 static void	hanld_null(t_flags *p, t_man *m, int *count)
 {
-	size_t	er;
+	ssize_t	er;
 
 	m->src_len = 6;
 	if (p->dot && p->doth_number < 6)
@@ -41,7 +41,7 @@ static void	hanld_null(t_flags *p, t_man *m, int *count)
 
 static int	handl_left(const char *s, t_man *m)
 {
-	size_t	er;
+	ssize_t	er;
 	int		count;
 
 	count = 0;
@@ -57,7 +57,7 @@ static int	handl_left(const char *s, t_man *m)
 	return (count);
 }
 
-static void	handl_case_per_sep_of_length(size_t er, int *count, t_man *m,
+static void	handl_case_per_sep_of_length(ssize_t er, int *count, t_man *m,
 		const char *s)
 {
 	er = write(1, s, m->src_len);
@@ -71,7 +71,7 @@ static void	handl_case_per_sep_of_length(size_t er, int *count, t_man *m,
 
 static int	handl_right(t_man *m, const char *s, int count, t_flags *p)
 {
-	size_t	er;
+	ssize_t	er;
 
 	er = ft_pad(' ', m->pad);
 	if (er < 0)
@@ -84,7 +84,7 @@ static int	handl_right(t_man *m, const char *s, int count, t_flags *p)
 			return (-1);
 		count += er;
 	}
-	if (p->doth_number > ft_strlen(s))
+	if (p->doth_number > (ssize_t)ft_strlen(s))
 		handl_case_per_sep_of_length(er, &count, m, s);
 	else
 	{

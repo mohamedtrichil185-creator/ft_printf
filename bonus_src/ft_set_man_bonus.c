@@ -54,7 +54,7 @@ void	get_zeros(t_man **m, t_flags *p)
 
 void	get_pad(t_man **m, t_flags *p)
 {
-	size_t	total;
+	ssize_t	total;
 
 	total = (*m)->perfix_len + (*m)->src_len;
 	if (p->width > total)

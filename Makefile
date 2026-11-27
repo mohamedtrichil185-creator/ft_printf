@@ -63,7 +63,7 @@ $(BONUS_MARK) : $(BONUS_OBJ)
 
 
 %.o : %.c $(INC)
-	$(CC)  -g $(CFLAGS) $(MAN_INCLUDES) $(BONUS_INCLUDES) $(LIBFT_INCLUDES) -c $< -o $@
+	$(CC) -g $(CFLAGS) $(MAN_INCLUDES) $(BONUS_INCLUDES) $(LIBFT_INCLUDES) -c $< -o $@
 
 clean :
 	$(MAKE) -C libft clean

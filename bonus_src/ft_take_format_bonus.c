@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:29:51 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/11/19 07:57:20 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/11/27 10:52:14 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	null_pad(t_flags *p, t_man *m, int *count)
 {
-	size_t	er;
+	ssize_t	er;
 
 	er = 0;
 	er = ft_pad(' ', m->pad);
@@ -47,7 +47,7 @@ int	print_x1(unsigned long n)
 	return (count);
 }
 
-void	handl_dot(const char **format, t_flags *p, char num1[7])
+void	handl_dot(const char **format, t_flags *p)
 {
 	int	i;
 
@@ -55,9 +55,10 @@ void	handl_dot(const char **format, t_flags *p, char num1[7])
 	if (ft_isdigit(**format))
 	{
 		i = 0;
-		while (ft_isdigit(**format) && **format)
-			num1[i++] = *(*format)++;
-		p->doth_number = ft_atoi(num1);
+		i += ft_atoi(*format);
+		while (ft_isdigit(**format))
+			(*format)++;
+		p->doth_number = i;
 	}
 	p->dot = 1;
 }
@@ -67,6 +68,8 @@ int	get_conversion(va_list ap, const char *format, t_flags *p, t_man *m)
 	int	count;
 
 	count = 0;
+	if (!*format)
+		return (-1);
 	if (*format == 'c')
 		count += print_c(p, va_arg(ap, int), m);
 	else if (*format == 's')
@@ -106,8 +109,7 @@ int	take_format(va_list ap, const char **format)
 	p = set_flags(format, p);
 	p = clean_flags(p);
 	m = ini_man(m);
-	if (**format)
-		count = get_conversion(ap, *format, p, m);
+	count = get_conversion(ap, *format, p, m);
 	free(p);
 	free(m);
 	return (count);

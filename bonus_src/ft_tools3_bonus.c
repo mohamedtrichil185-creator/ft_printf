@@ -12,9 +12,9 @@
 
 #include "ft_printf_bonus.h"
 
-void	put_len(int *count, const char *s, size_t size)
+void	put_len(int *count, const char *s, ssize_t size)
 {
-	size_t	ret;
+	ssize_t	ret;
 
 	if (*count < 0)
 		return ;
@@ -77,7 +77,7 @@ void	get_src_len(t_man *m, const char *s, t_flags *p)
 		m->src_len = 0;
 	else if (p->dot)
 	{
-		if (p->doth_number > ft_strlen(s))
+		if (p->doth_number > (ssize_t)ft_strlen(s))
 			m->src_len = ft_strlen(s);
 		else
 		{

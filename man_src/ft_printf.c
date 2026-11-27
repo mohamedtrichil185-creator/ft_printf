@@ -10,51 +10,54 @@
 /*   Updated: 2026/11/19 08:15:01 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "ft_printf.h"
 
-void	put_len(int *count, const char *s, size_t size)
+void	put_len(int *count, const char *s, ssize_t size)
 {
-	size_t	ret;
+	ssize_t	ret;
 
 	if (*count < 0)
 		return ;
 	ret = write(1, s, size);
-	if (ret != size)
+	if (size < 0 || ret != size)
 		*count = -1;
 	else
 		*count += ret;
 }
 
-int	get_format(va_list ap, const char **s)
+int	get_format(va_list *ap, const char **s)
 {
 	if (**s == '\0')
-		return (0);
+		return (-1);
 	if (**s == 'c')
-		return (print_c(va_arg(ap, int)));
+		return (print_c(va_arg(*ap, int)));
 	else if (**s == 'd' || **s == 'i')
-		return (print_d_i(va_arg(ap, int)));
+		return (print_d_i(va_arg(*ap, int)));
 	else if (**s == 's')
-		return (print_s(va_arg(ap, char *)));
+		return (print_s(va_arg(*ap, char *)));
 	else if (**s == 'p')
-		return (print_p(va_arg(ap, void *)));
+		return (print_p(va_arg(*ap, void *)));
 	else if (**s == 'u')
-		return (print_u(va_arg(ap, unsigned int)));
+		return (print_u(va_arg(*ap, unsigned int)));
 	else if (**s == 'x')
-		return (print_hex_lower(va_arg(ap, unsigned int)));
+		return (print_hex_lower(va_arg(*ap, unsigned int)));
 	else if (**s == 'X')
-		return (print_hex_upper(va_arg(ap, unsigned int)));
+		return (print_hex_upper(va_arg(*ap, unsigned int)));
 	else if (**s == '%')
 		return (print_c('%'));
-	else
-		return (print_c(**s));
+	return (-1);
 }
 
-static void	print_one(int *count, int er, va_list ap, const char *s)
+static void	print_one(int *count, va_list *ap, const char **s)
 {
-	er = get_format(ap, &s);
+	int	er;
+
+	er = get_format(ap, s);
 	if (er < 0)
+	{
 		*count = -1;
+		return ;
+	}
 	*count += er;
 }
 
@@ -62,9 +65,9 @@ int	ft_printf(const char *s, ...)
 {
 	va_list	ap;
 	int		count;
-	int		er;
 
-	er = 0;
+	if (!s)
+		return (-1);
 	va_start(ap, s);
 	count = 0;
 	while (*s)
@@ -72,17 +75,14 @@ int	ft_printf(const char *s, ...)
 		if (*s == '%')
 		{
 			s++;
-			print_one(&count, er, ap, s);
-			if (!*s || count < 0)
-				break ;
+			print_one(&count, &ap, &s);
 		}
 		else
-		{
-			if (write(1, s, 1) < 0)
-				return (-1);
-			count++;
-		}
+			put_len(&count, s, 1);
+		if (count < 0)
+			break ;
 		s++;
 	}
+	va_end(ap);
 	return (count);
 }

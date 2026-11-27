@@ -21,32 +21,32 @@
 
 typedef struct s_flags
 {
-	size_t	plus;
-	size_t	mines;
-	size_t	hash;
-	size_t	zero;
-	size_t	space;
-	size_t	doth_number;
-	size_t	dot;
-	size_t	width;
+	ssize_t	plus;
+	ssize_t	mines;
+	ssize_t	hash;
+	ssize_t	zero;
+	ssize_t	space;
+	ssize_t	doth_number;
+	ssize_t	dot;
+	ssize_t	width;
 }			t_flags;
 
 typedef struct s_man
 {
-	size_t	zeros;
-	size_t	perfix_len;
+	ssize_t	zeros;
+	ssize_t	perfix_len;
 	char	perfix_type[3];
-	size_t	pad;
-	size_t	src_len;
-	size_t	left;
+	ssize_t	pad;
+	ssize_t	src_len;
+	ssize_t	left;
 }			t_man;
 
 int			null_pad(t_flags *p, t_man *m, int *count);
 void		get_pad(t_man **m, t_flags *p);
-void		handl_dot(const char **format, t_flags *p, char num1[7]);
+void		handl_dot(const char **format, t_flags *p);
 int			get_len_of_number_hex(unsigned long n);
 void		put_nbr_len_u(int *count, unsigned int n);
-void		put_len(int *count, const char *s, size_t size);
+void		put_len(int *count, const char *s, ssize_t size);
 void		put_nbr_len(int *count, long long n);
 void		get_src_len(t_man *m, const char *s, t_flags *p);
 

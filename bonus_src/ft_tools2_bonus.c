@@ -40,13 +40,9 @@ static bool	is_conversion(char c, char *conversion)
 
 t_flags	*set_flags(const char **format, t_flags *p)
 {
-	char	num[7];
-	char	num1[7];
-	int		i;
+	int		d;
 
-	ft_bzero(num, 7);
-	ft_bzero(num1, 7);
-	i = 0;
+	d = 0;
 	while (!is_conversion(**format, "cspdiuxX%") && **format)
 	{
 		if (is_flags(**format))
@@ -56,12 +52,13 @@ t_flags	*set_flags(const char **format, t_flags *p)
 		}
 		if (is_width(**format))
 		{
-			while (i < 7 && ft_isdigit(**format) && **format)
-				num[i++] = *(*format)++;
-			p->width = ft_atoi(num);
+			d += ft_atoi(*format);
+			while (ft_isdigit(**format))
+				(*format)++;
+			p->width = d;
 		}
 		if (is_doth(**format) && **format)
-			handl_dot(format, p, num1);
+			handl_dot(format, p);
 	}
 	return (p);
 }

@@ -17,10 +17,9 @@
 # include "libft.h"
 # include <stdarg.h>
 # include <stdbool.h>
-# include <stdio.h>
 
 int		ft_printf(const char *s, ...);
-void	put_len(int *count, const char *s, size_t size);
+void	put_len(int *count, const char *s, ssize_t size);
 
 int		print_c(char c);
 int		print_hex_lower(unsigned int n);
