@@ -132,6 +132,7 @@ Two structures are used. Both are allocated with `malloc` at the start of `take_
 | `dot_number` | The number written after the dot (the precision). |
 | `width` | The minimum field width. |
 | `plus` | `+` flag. |
+| `space` | ` ` space flag.
 
 **`t_man` (the "manager": the calculated layout)** stores what must be printed around the value:
 

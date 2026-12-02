@@ -16,7 +16,6 @@
 
 # include "libft.h"
 # include <stdarg.h>
-# include <stdbool.h>
 
 int		ft_printf(const char *s, ...);
 void	put_len(int *count, const char *s, ssize_t size);

@@ -27,23 +27,13 @@ static bool	is_doth(char c)
 	return (c == '.');
 }
 
-static bool	is_conversion(char c, char *conversion)
-{
-	while (*conversion)
-	{
-		if (c == *conversion)
-			return (true);
-		conversion++;
-	}
-	return (false);
-}
-
 t_flags	*set_flags(const char **format, t_flags *p)
 {
 	int		d;
 
 	d = 0;
-	while (!is_conversion(**format, "cspdiuxX%") && **format)
+	while (**format && (is_flags(**format)
+			|| is_width(**format) || is_doth(**format)))
 	{
 		if (is_flags(**format))
 		{

@@ -26,14 +26,14 @@ static void	put_nbr_len(int *count, int n)
 	{
 		n = -n;
 		put_len(count, "-", 1);
-		if (count < 0)
+		if (*count < 0)
 			return ;
 	}
 	if (n >= 10)
 		put_nbr_len(count, n / 10);
 	c = n % 10 + '0';
 	put_len(count, &c, 1);
-	if (count < 0)
+	if (*count < 0)
 		return ;
 }
 

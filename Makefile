@@ -49,6 +49,7 @@ MAN_OBJ = $(MAN_SRC:.c=.o)
 all : $(NAME)
 
 $(NAME) : $(MAN_OBJ)
+	rm -f $(NAME)
 	$(MAKE) -C libft
 	cp $(LIBFT) $(NAME)
 	ar rcs $(NAME) $(MAN_OBJ)
@@ -56,6 +57,7 @@ $(NAME) : $(MAN_OBJ)
 bonus : $(BONUS_MARK)
 
 $(BONUS_MARK) : $(BONUS_OBJ)
+	rm -f $(NAME)
 	$(MAKE) -C libft
 	cp $(LIBFT) $(NAME)
 	ar rcs $(NAME) $(BONUS_OBJ)
@@ -63,7 +65,7 @@ $(BONUS_MARK) : $(BONUS_OBJ)
 
 
 %.o : %.c $(INC)
-	$(CC) -g $(CFLAGS) $(MAN_INCLUDES) $(BONUS_INCLUDES) $(LIBFT_INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(MAN_INCLUDES) $(BONUS_INCLUDES) $(LIBFT_INCLUDES) -c $< -o $@
 
 clean :
 	$(MAKE) -C libft clean
@@ -75,4 +77,4 @@ fclean : clean
 
 re : fclean all
 
-.PHONY : clean
+.PHONY : clean fclean all bonus re
